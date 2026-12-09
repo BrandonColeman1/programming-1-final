@@ -1,0 +1,34 @@
+# Question 2 – Link Extractor
+# AI Disclosure: I used AI assistance to understand and draft this code.
+
+import re
+
+# Prompt for the input filename
+input_filename = input("Enter input filename: ")
+
+# Read the input file
+try:
+    with open(input_filename, "r", encoding="utf-8") as input_file:
+        text = input_file.read()
+
+except FileNotFoundError:
+    print("Error: File does not exist.")
+    exit()
+
+# Find links that start with http:// or https://
+links = re.findall(r"https?://[^\s]+", text)
+
+# Remove common punctuation at the end of links
+links = [link.rstrip(".,!?;:)") for link in links]
+
+# Prompt for the output filename
+output_filename = input("Enter output filename: ")
+
+# Write the links to the output file
+with open(output_filename, "w", encoding="utf-8") as output_file:
+    for link in links:
+        output_file.write(link + "\n")
+
+# Display results
+print(f"Found {len(links)} links.")
+print(f"Links written to {output_filename}.")
