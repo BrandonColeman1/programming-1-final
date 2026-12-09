@@ -1,14 +1,5 @@
-num1 = random.randint(1, 20)
-num2 = random.randint(1, 20)
+# Question 1 – Timed True/False Math Check
+# AI Disclosure: I used AI assistance to understand Python concepts.
 
-operation = random.choice(["+", "-", "*"])
-
-if operation == "+":
-    answer = num1 + num2
-elif operation == "-":
-    answer = num1 - num2
-else:
-    answer = num1 * num2
-
-print("Is this true or false?")
-print(f"{num1} {operation} {num2} = {answer}")
+import random
+import time
